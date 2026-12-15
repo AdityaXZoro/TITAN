@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spatial OS — VR Canvas</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google MediaPipe Hands -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <link rel="icon" href="data:,">
+</head>
+<body>
+
+    <!-- Webcam Background Feed -->
+    <video class="input_video" autoplay playsinline></video>
+
+    <!-- Spatial Drawing Canvas Overlay -->
+    <canvas id="spatial-canvas"></canvas>
+
+    <!-- Ambient Background Glows -->
+    <div class="ambient-glow"></div>
+
+    <!-- Collapsible VR Spatial Sidebar -->
+    <aside class="spatial-sidebar" id="spatial-sidebar">
+        <div class="sidebar-header">
+            <span class="sidebar-title">TOOLS</span>
+        </div>
+
+        <div class="tool-group">
+            <button class="spatial-btn active" data-tool="pen" id="tool-pen">
+                <span class="btn-icon">✏️</span>
+                <span class="btn-label">PEN</span>
+            </button>
+            <button class="spatial-btn" data-tool="eraser" id="tool-eraser">
+                <span class="btn-icon">🧹</span>
+                <span class="btn-label">ERASER</span>
+            </button>
+            <button class="spatial-btn" data-action="clear" id="tool-clear">
+                <span class="btn-icon">🗑️</span>
+                <span class="btn-label">CLEAR</span>
+            </button>
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-header">
+            <span class="sidebar-title">PALETTE</span>
+        </div>
+
+        <div class="palette-group">
+            <div class="color-swatch active" data-color="#38bdf8" style="background: #38bdf8; box-shadow: 0 0 10px #38bdf8;"></div>
+            <div class="color-swatch" data-color="#10b981" style="background: #10b981;"></div>
+            <div class="color-swatch" data-color="#f43f5e" style="background: #f43f5e;"></div>
+            <div class="color-swatch" data-color="#a855f7" style="background: #a855f7;"></div>
+            <div class="color-swatch" data-color="#fbbf24" style="background: #fbbf24;"></div>
+        </div>
+    </aside>
+
+    <!-- Smooth Organic Cursor with Dwell Indicator -->
+    <div id="cursor-reticle">
+        <svg class="dwell-ring" viewBox="0 0 36 36">
+            <path class="dwell-circle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+        </svg>
+    </div>
+
+    <!-- Core Spatial Card -->
+    <main class="spatial-card" id="main-card">
+        <div class="card-top">
+            <span class="category">SPATIAL OS</span>
+            <span class="status-dot"></span>
+        </div>
+        <div class="card-content">
+            <h1 id="core-title">VR Canvas Active</h1>
+            <p id="core-desc">Hover over left dock or use dwell to select tools.</p>
+        </div>
+        <div class="card-bottom">
+            <span class="metric-label">JARVIS V.A.</span>
+            <span class="metric-value" id="jarvis-status">Listening...</span>
+        </div>
+    </main>
+
+    <!-- Footer Controls Bar -->
+    <footer class="spatial-footer">
+        <span>GESTURE: <strong id="gesture-status">Tracking Active</strong></span>
+        <span>[ PINCH TO INTERACT // HOVER LEFT FOR VR DOCK ]</span>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+    "app_name": "TITAN",
+    "version": "1.0.0",
+    "developer_mode": true,
+    "ui": {
+        "width": 1280,
+        "height": 720,
+        "default_theme": "iron_blue",
+        "font_family": "Segoe UI",
+        "font_size_base": 12
+    },
+    "performance": {
+        "enable_animations": true,
+        "target_fps": 60
+    },
+    "theme": "cyberpunk_neon"
+}

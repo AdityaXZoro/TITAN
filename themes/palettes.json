@@ -1,0 +1,22 @@
+{
+    "IRON_BLUE": {
+        "theme_name": "IRON_BLUE",
+        "bg_dark": "#0A0F1D",
+        "bg_card": "#12192C",
+        "border": "#1E294B",
+        "text_primary": "#E2E8F0",
+        "text_muted": "#64748B",
+        "accent_primary": "#0078FF",
+        "accent_glow": "#00D2FF"
+    },
+    "CYBER_PUNK": {
+        "theme_name": "CYBER_PUNK",
+        "bg_dark": "#0F051D",
+        "bg_card": "#1A0B2E",
+        "border": "#3B1475",
+        "text_primary": "#FDF2F8",
+        "text_muted": "#A21CAF",
+        "accent_primary": "#EC4899",
+        "accent_glow": "#F472B6"
+    }
+}
